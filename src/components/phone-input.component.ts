@@ -20,8 +20,7 @@ import {
   templateFormatter,
   templateParser,
 } from 'input-format';
-import '@digdir/designsystemet-web/ds-suggestion';
-import '@digdir/designsystemet-web/popover';
+import '@digdir/digdir-design/digdir/web';
 import { watch } from '../internal/watch';
 import { HasSlotController } from '../internal/slot';
 import { FormControlMixin } from '../mixins/form-control.mixin';

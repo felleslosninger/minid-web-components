@@ -3,21 +3,23 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 /**
- * This script combines the auto-generated Tailwind theme from `design-tokens-build/digdir.tailwind.css`
- * with extra Tailwind configurations from `extra-tailwind-config.css`
- * and writes the public CSS entrypoints copied into `dist` by Vite.
+ * This script writes the public CSS entrypoints copied into `dist` by Vite:
+ *
+ * - `designsystemet-tailwind.css`: the Tailwind theme of the "digdir" profile
+ *   in `@digdir/digdir-design` combined with the extra Tailwind configuration
+ *   in `extra-tailwind-config.css`
+ * - `theme.css`: the Designsystemet theme of the same profile
+ * - `styles.css`: the entrypoint that ties them together
  */
 const run = () => {
   const __filename = fileURLToPath(import.meta.url);
   const projectRoot = path.resolve(path.dirname(__filename), '..');
   const publicDir = path.join(projectRoot, 'src/public');
-  const tailwindThemeFile = path.join(
-    projectRoot,
-    'design-tokens-build/digdir.tailwind.css'
+  const tailwindThemeFile = fileURLToPath(
+    import.meta.resolve('@digdir/digdir-design/digdir/theme/index.tailwind.css')
   );
-  const designTokenThemeFile = path.join(
-    projectRoot,
-    'design-tokens-build/digdir.css'
+  const designTokenThemeFile = fileURLToPath(
+    import.meta.resolve('@digdir/digdir-design/digdir/theme')
   );
   const extraTailwindConfigFile = path.join(
     projectRoot,
@@ -37,23 +39,23 @@ const run = () => {
   );
   const extraContent = fs.readFileSync(extraTailwindConfigFile, 'utf-8');
   const stylesContent = [
-    '@layer theme, base, ds.theme, ds.base, ds.components, components, utilities;',
-    "@import './theme.css' layer(ds.theme);",
-    "@import '@digdir/designsystemet-css';",
+    '@layer theme, base, ds.theme, ds.base, ds.components, dd, components, utilities;',
     "@import './designsystemet-tailwind.css';",
+    "@import './theme.css' layer(ds.theme);",
+    "@import '@digdir/digdir-design/digdir/css';",
     "@import './index.css' layer(ds.base);",
     '',
   ].join('\n');
 
   fs.writeFileSync(
     tailwindDestination,
-    themeContent + '\n' + extraContent,
+    themeContent.trimEnd() + '\n' + extraContent,
     'utf-8'
   );
   fs.writeFileSync(themeDestination, designTokenThemeContent, 'utf-8');
   fs.writeFileSync(stylesDestination, stylesContent, 'utf-8');
   console.log('Tailwind theme generated successfully at:', tailwindDestination);
-  console.log('Designsystemet theme copied successfully at:', themeDestination);
+  console.log('Digdir theme copied successfully at:', themeDestination);
   console.log(
     'Styles entrypoint generated successfully at:',
     stylesDestination

@@ -1,7 +1,7 @@
-@layer theme, base, ds.theme, ds.base, ds.components, components, utilities;
+@layer theme, base, ds.theme, ds.base, ds.components, dd, components, utilities;
+@import '@digdir/digdir-design/digdir/theme/index.tailwind.css';
 @import 'tailwindcss' source('../components');
-@import '../../design-tokens-build/digdir.css' layer(ds.theme);
-@import '@digdir/designsystemet-css';
-@import '../../design-tokens-build/digdir.tailwind.css';
+@import '@digdir/digdir-design/digdir/theme' layer(ds.theme);
+@import '@digdir/digdir-design/digdir/css';
 @import './extra-tailwind-config.css';
 @import './global.css' layer(ds.base);

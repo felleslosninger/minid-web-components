@@ -21,13 +21,15 @@ yarn add @felleslosninger/minid-elements
 minid-elements uses Tailwind CSS v4 and CSS cascade layers internally. To prevent style conflicts, you must declare the layer order **before** importing Tailwind in your global stylesheet:
 
 ```css
-/* Establish layer order before @import 'tailwindcss', so ds.* layers sit
-   between base and utilities rather than after utilities. */
-@layer theme, base, ds.theme, ds.base, ds.components, components, utilities;
+/* Establish layer order before @import 'tailwindcss', so the ds.* and dd
+   layers sit between base and utilities rather than after utilities. */
+@layer theme, base, ds.theme, ds.base, ds.components, dd, components, utilities;
 @import 'tailwindcss';
 @import '@felleslosninger/minid-elements/styles';
 @source '../../node_modules/@felleslosninger/minid-elements/dist';
 ```
+
+The theme, CSS and web components of [Designsystemet](https://designsystemet.no) come from the `digdir` profile in [`@digdir/digdir-design`](https://design.digdir.no), which is installed with this package. Designsystemet's styles are in the `ds` layer and the profile's own components in `dd`.
 
 The stylesheet link in your HTML must have the `data-mid-tailwind` attribute so the components can resolve scoped styles correctly:
 
@@ -37,11 +39,11 @@ The stylesheet link in your HTML must have the `data-mid-tailwind` attribute so 
 
 ### CSS entrypoints
 
-| Import path                               | File              | Description           |
-| ----------------------------------------- | ----------------- | --------------------- |
-| `@felleslosninger/minid-elements/styles`  | `dist/styles.css` | Component styles      |
-| `@felleslosninger/minid-elements/theme`   | `dist/theme.css`  | Design tokens / theme |
-| `@felleslosninger/minid-elements/globals` | `dist/index.css`  | Global base styles    |
+| Import path                               | File              | Description                                  |
+| ----------------------------------------- | ----------------- | -------------------------------------------- |
+| `@felleslosninger/minid-elements/styles`  | `dist/styles.css` | Component styles                             |
+| `@felleslosninger/minid-elements/theme`   | `dist/theme.css`  | Design tokens / theme (the `digdir` profile) |
+| `@felleslosninger/minid-elements/globals` | `dist/index.css`  | Global base styles                           |
 
 ## Usage
 

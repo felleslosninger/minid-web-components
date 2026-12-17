@@ -19,6 +19,4 @@ custom-elements.json
 /src/public/styles.css
 /src/public/theme.css
 /felleslosninger-minid-elements-*.tgz
-/design-tokens/
-/design-tokens-build/
 .pnpm-store/
