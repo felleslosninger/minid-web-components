@@ -1,0 +1,253 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as stories from './Migration.stories';
+
+<Meta of={stories} />
+
+# Migration
+
+MinID Elements no longer wraps what [Designsystemet](https://designsystemet.no/en/components) already has. These components are removed, and you write Designsystemet's HTML instead. Its styles and web components come from the `digdir` profile in `@digdir/digdir-design`, which is loaded together with MinID Elements.
+
+Still here: `mid-alert`, `mid-code-input`, `mid-code-input-old`, `mid-countdown`, `mid-icon`, `mid-language-selector`, `mid-phone-input`, `mid-qr-code`, `mid-step-indicator` and `mid-textfield`.
+
+What to use instead:
+
+- `mid-button`: `<button class="ds-button">` or `<a class="ds-button">`
+- `mid-link`: `<a class="ds-link">`
+- `mid-heading`: `<h1 class="ds-heading">` to `<h6 class="ds-heading">`
+- `mid-paragraph`: `<p class="ds-paragraph">`
+- `mid-label`: `<label class="ds-label">`
+- `mid-validation-message`: `<p class="ds-validation-message">`
+- `mid-spinner`: `<svg class="ds-spinner">`
+- `mid-checkbox`: `<ds-field>` with `<input class="ds-input" type="checkbox">`
+- `mid-radio-group` with `mid-radio`: `<fieldset class="ds-fieldset">` with radio inputs
+- `mid-radio-group` with `mid-radio-button`: `<fieldset class="ds-toggle-group">`
+- `mid-search`: `<form class="dd-search">`
+- `mid-tooltip`: `data-tooltip` on the trigger
+- `mid-helptext`: a button with `popovertarget` and a `<div class="ds-popover">`
+- `mid-dropdown`, `mid-menu`, `mid-menu-item`: a button with `popovertarget` and a `<div class="ds-dropdown">`
+- `mid-combobox`: `<ds-suggestion>`
+- `mid-popup`: the `popover` attribute with `ds-popover` or `ds-dropdown`
+- `mid-dialog`: `<dialog class="ds-dialog">`
+
+## Migration script
+
+A script rewrites the components that map one to one to an element with a class: `mid-button`, `mid-link`, `mid-heading`, `mid-paragraph`, `mid-label`, `mid-validation-message` and `mid-spinner`. It also removes imports of the removed components. Everything else it lists with file and line, for you to change by hand with the examples below.
+
+```bash
+npx @felleslosninger/minid-elements src
+```
+
+This shows what would change and writes nothing. Add `--write` to change the files:
+
+```bash
+npx @felleslosninger/minid-elements src --write
+```
+
+- It reads HTML, JavaScript, TypeScript, JSX, Vue, Svelte, Markdown, CSS and common template files. Use `--ext html,jte` to choose the extensions yourself.
+- Bindings such as `?disabled=${disabled}`, `th:href="@{/next}"` and `onClick={save}` are kept as they are written.
+- It works on text, so it also rewrites tags in comments and strings. Look through the diff before you commit.
+- Lines marked `Check` were rewritten but need a look, for example a loading button that needs a spinner. Lines marked `By hand` were not changed.
+
+## Good to know
+
+The removed components rendered into shadow DOM. The replacements are ordinary elements in your page, so the stylesheet that has Designsystemet's CSS must be loaded in the page itself, and CSS that used `::part()` on a removed component must target the element directly.
+
+## Button
+
+```html
+<!-- Before -->
+<mid-button variant="secondary" size="sm">Avbryt</mid-button>
+<mid-button type="submit">Send</mid-button>
+<mid-button href="/next">Neste</mid-button>
+<mid-button loading loadingtext="Laster"></mid-button>
+```
+
+<Canvas of={stories.Button} sourceState="shown" />
+
+- `variant` and `size` become `data-variant` and `data-size`. `primary` and `md` are the defaults, so leave them out.
+- `mid-button` was `type="button"` unless you said otherwise. A native `<button>` is `type="submit"`, so always write the type.
+- `href` becomes an `<a class="ds-button">`.
+- `loading` becomes `aria-busy="true"` with a `ds-spinner` inside. Put the loading text in the button yourself.
+- `iconstyled` becomes `data-icon="true"`. Give the button an `aria-label`.
+- `name`, `value`, `disabled` and `click` are the native ones.
+
+## Link, heading, paragraph, label and validation message
+
+```html
+<!-- Before -->
+<mid-link href="https://designsystemet.no">designsystemet.no</mid-link>
+<mid-heading level="2" size="lg">Heading</mid-heading>
+<mid-paragraph size="md">Paragraph</mid-paragraph>
+<mid-label for="my-input" weight="medium">Label</mid-label>
+<mid-validation-message color="danger"
+  >Validation message</mid-validation-message
+>
+```
+
+<Canvas of={stories.Typography} sourceState="shown" />
+
+<Canvas of={stories.Link} sourceState="shown" />
+
+- `level` on `mid-heading` becomes the element: `level="2"` is an `<h2>`.
+- `size` becomes `data-size`, and `color` becomes `data-color`.
+- `weight="normal"` on `mid-label` is `data-weight="regular"`.
+- `mid-validation-message` set `aria-live="polite"` for `danger`. Designsystemet's does not. Inside a `<ds-field>`, add `data-field="validation"` and the field connects the message to the input.
+
+## Spinner
+
+```html
+<!-- Before -->
+<mid-spinner label="Laster"></mid-spinner>
+```
+
+<Canvas of={stories.Spinner} sourceState="shown" />
+
+`label` becomes `aria-label`. Use `aria-hidden="true"` instead when the spinner sits next to text that says the same. Set the size with `data-size`.
+
+## Checkbox
+
+```html
+<!-- Before -->
+<mid-checkbox
+  name="terms"
+  value="yes"
+  description="Du må godkjenne for å gå videre"
+>
+  Godkjenn vilkår for å fortsette
+</mid-checkbox>
+```
+
+<Canvas of={stories.Checkbox} sourceState="shown" />
+
+- `<ds-field>` connects the label, the description and the validation message to the input, so you do not need `for` and `id`.
+- `checked`, `disabled`, `required`, `name` and `value` are the native attributes, and `change` and `invalid` the native events. `mid-change`, `mid-invalid-show` and `mid-invalid-hide` are gone.
+- `invalid` becomes `aria-invalid="true"` on the input, and `invalidmessage` a `<p class="ds-validation-message" data-field="validation">` in the field.
+- `readonly` becomes `aria-readonly="true"` on the input. Designsystemet then stops the user from changing it.
+
+## Radio
+
+```html
+<!-- Before -->
+<mid-radio-group name="berry" label="Hva med å velge en ting?">
+  <mid-radio value="gooseberry">Stikkelsbær</mid-radio>
+  <mid-radio value="currant">Rips</mid-radio>
+  <mid-radio disabled value="rock">Rockemusikk</mid-radio>
+</mid-radio-group>
+```
+
+<Canvas of={stories.Radio} sourceState="shown" />
+
+- `label` becomes the `<legend>`. For `labelhidden`, add `ds-sr-only` to it.
+- `name` goes on every radio input. `value` on the group becomes `checked` on one input.
+- Listen for `change` on the fieldset instead of `mid-change`.
+
+## Radio button
+
+```html
+<!-- Before -->
+<mid-radio-group name="filter" value="inbox" label="Filter" labelhidden>
+  <mid-radio-button value="inbox">Innboks</mid-radio-button>
+  <mid-radio-button value="drafts">Utkast</mid-radio-button>
+  <mid-radio-button value="sent">Sendt</mid-radio-button>
+</mid-radio-group>
+```
+
+<Canvas of={stories.RadioButton} sourceState="shown" />
+
+## Search
+
+```html
+<!-- Before -->
+<mid-search label="Søk"></mid-search>
+```
+
+<Canvas of={stories.Search} sourceState="shown" />
+
+- `dd-search` is the `digdir` profile's own search. The field needs a placeholder for the clear button to show: use `placeholder=" "` when you want none.
+- The clear button is a plain reset button, so it only works inside a `<form>` and resets every field in it.
+- Add a `<button class="ds-button" type="submit">` for a search button.
+- `debounce` and the `mid-input`, `mid-change` and `mid-clear` events are gone. Listen for `input`, `change` and `reset`, and debounce in your own code.
+
+## Tooltip
+
+```html
+<!-- Before -->
+<mid-tooltip content="Her er en liten tekst" placement="top">
+  <mid-button>Trigger</mid-button>
+</mid-tooltip>
+```
+
+<Canvas of={stories.Tooltip} sourceState="shown" />
+
+- `content` becomes `data-tooltip` on the trigger itself, and `placement` becomes `data-placement`.
+- The tooltip is text only. If you used the `content` slot for HTML, use a popover instead.
+- `trigger`, `distance`, `skidding`, `hoist`, `inverted`, `open` and the `mid-show` and `mid-hide` events have no equivalent.
+
+## Helptext
+
+```html
+<!-- Before -->
+<mid-helptext>Her er en hjelpetekst som forklarer feltet.</mid-helptext>
+```
+
+<Canvas of={stories.Helptext} sourceState="shown" />
+
+- The button and the popover are connected with `popovertarget` and `id`. The browser opens and closes it, also on Escape and on a click outside.
+- `placement` becomes `data-placement` on the popover.
+- Instead of `mid-show` and `mid-hide`, listen for `toggle` on the popover.
+
+## Dropdown, menu and menu item
+
+```html
+<!-- Before -->
+<mid-dropdown>
+  <mid-button slot="trigger">Nedtrekk</mid-button>
+  <mid-menu>
+    <mid-menu-item href="#">En lenke</mid-menu-item>
+    <mid-menu-item>Interessante ting</mid-menu-item>
+    <mid-menu-item>Logg ut</mid-menu-item>
+  </mid-menu>
+</mid-dropdown>
+```
+
+<Canvas of={stories.Dropdown} sourceState="shown" />
+
+- A `mid-menu-item` with `href` becomes an `<a class="ds-button">`, the others a `<button class="ds-button">`. Both have `data-variant="tertiary"`.
+- There is no `mid-select` event. Listen for `click` on each item, or on the list.
+- `placement` becomes `data-placement` on the dropdown. `sync`, `distance`, `skidding`, `arrow`, `hoist` and `stayopenonselect` have no equivalent.
+
+## Combobox
+
+`mid-combobox` was experimental. Use `<ds-suggestion>`, which filters the options as the user types.
+
+<Canvas of={stories.Combobox} sourceState="shown" />
+
+## Popup
+
+`mid-popup` positioned the tooltip, helptext, dropdown and combobox. Designsystemet positions anything with the `popover` attribute and the class `ds-popover` or `ds-dropdown` next to the button that opens it, so there is nothing to replace it with.
+
+## Dialog
+
+```html
+<!-- Before -->
+<mid-button onclick="document.querySelector('mid-dialog').show()"
+  >Åpne dialog</mid-button
+>
+<mid-dialog>
+  <span slot="heading">Dialog-tittel</span>
+  <mid-paragraph>Innholdet i dialogen.</mid-paragraph>
+  <div slot="footer">
+    <mid-button>Lagre</mid-button>
+    <mid-button variant="secondary">Avbryt</mid-button>
+  </div>
+</mid-dialog>
+```
+
+<Canvas of={stories.Dialog} sourceState="shown" />
+
+- Open and close it without JavaScript: `command="show-modal"` or `command="close"`, and `commandfor` with the dialog's `id`. In JavaScript, `show()` and `hide()` become the native `showModal()` and `close()`.
+- The `heading` and `footer` slots are gone. Write the heading and the buttons as ordinary content.
+- The close button is not built in. Add the empty icon button from the example as the first element in the dialog.
+- `closedby="any"` closes on a click outside. Without it, only Escape and the close button do.
+- `alertdialog` becomes `role="alertdialog"` on the `<dialog>`.
+- `mid-show` and `mid-hide` have no equivalent. Listen for `close` on the dialog. To stop Escape from closing it, as `mid-request-close` could, call `preventDefault()` on the dialog's `cancel` event.

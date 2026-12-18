@@ -16,15 +16,15 @@ export class AppIndex extends LitElement {
     return html`<div>hei hei hei</div>
       <mid-countdown expiry=${Date.now() + 60 * 1000}></mid-countdown>
       <hr />
-      <mid-button
+      <button
+        type="button"
         @click=${() => {
           console.log('You clicked?');
         }}
-        >Klikk meg...</mid-button
       >
+        Klikk meg...
+      </button>
       <hr />
-      <mid-spinner class="icon"></mid-spinner>
-      <mid-spinner class="icon"></mid-spinner>
       <mid-icon class="icon" name="bell"></mid-icon>
       <mid-icon class="icon" src="https://cors-anywhere.herokuapp.com/https://www.svgrepo.com/show/23577/small-umbrella.svg"></mid-icon>      
     

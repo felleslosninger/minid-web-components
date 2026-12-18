@@ -4,7 +4,7 @@ import customElements from '../custom-elements.json';
 import { within as withinShadow } from 'shadow-dom-testing-library';
 import '../src/styles/vendor.css';
 import '../src/styles/global.css';
-import '@digdir/designsystemet-web';
+import '@digdir/digdir-design/digdir/web';
 
 setCustomElementsManifest(customElements);
 

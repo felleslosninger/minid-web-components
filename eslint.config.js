@@ -9,7 +9,6 @@ export default tseslint.config(
       'dist/',
       'dist-cdn/',
       'storybook-static/',
-      'design-tokens-build/',
       'coverage/',
       'custom-elements.json',
       // Dev/demo playgrounds: their `src` are symlinks back to ../src, which is

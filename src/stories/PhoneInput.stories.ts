@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html, nothing, Part } from 'lit';
 import '../components/phone-input.component';
-import '../components/button.component';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { CountryCode, getCountries } from 'libphonenumber-js';
 import { expect, userEvent, waitFor } from 'storybook/test';
@@ -625,7 +624,7 @@ export const Required: Story = {
         label=${ifDefined(label)}
         ?required=${required}
       ></mid-phone-input>
-      <mid-button class="mt-4" type="submit">Send</mid-button>
+      <button class="ds-button mt-4" type="submit">Send</button>
     </form>
   `,
   play: async ({ canvasElement }) => {

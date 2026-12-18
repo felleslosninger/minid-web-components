@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
-import {DSSuggestionElement} from "@digdir/designsystemet-web"
+import {DSSuggestionElement} from "@digdir/digdir-design/digdir/web"
 
 
 const meta: Meta = {
