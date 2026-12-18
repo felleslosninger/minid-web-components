@@ -1,9 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html, nothing, Part } from 'lit';
 import '../components/alert.component';
-import '../components/heading.component';
-import '../components/paragraph.component';
-import '../components/button.component';
 import { MinidAlert } from '../components/alert.component';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { expect, fn, waitFor, within } from 'storybook/test';
@@ -121,10 +118,10 @@ export const Main: Story = {
     >
       ${!title
         ? nothing
-        : html` <mid-heading level="2" size="xs"> ${title} </mid-heading>`}
+        : html`<h2 class="ds-heading" data-size="xs">${title}</h2>`}
       ${defaultSlot
         ? html`${defaultSlot}`
-        : html`<mid-paragraph>${content}</mid-paragraph>`}
+        : html`<p class="ds-paragraph">${content}</p>`}
     </mid-alert>
   `,
   play: async ({ canvasElement, userEvent, args }) => {
@@ -153,7 +150,7 @@ export const Toast: Story = {
         language: 'ts',
         code: `
           const alert = document.querySelector('mid-alert');
-          const button = document.querySelector('mid-button');
+          const button = document.querySelector('.toast-button');
           button.addEventListener('click', () => alert.toast());
         `,
       },
@@ -179,11 +176,12 @@ export const Toast: Story = {
       severity=${ifDefined(severity)}
       duration=${ifDefined(duration)}
     >
-      <mid-heading spacing level="2" size="xs"> ${title} </mid-heading>
-      <mid-paragraph>${content}</mid-paragraph>
+      <h2 class="ds-heading" data-size="xs">${title}</h2>
+      <p class="ds-paragraph">${content}</p>
     </mid-alert>
-    <mid-button
-      class="toast-button"
+    <button
+      class="ds-button toast-button"
+      type="button"
       @click=${() => {
         const alert = canvasElement.querySelector('mid-alert');
         if (toast && alert) {
@@ -192,11 +190,11 @@ export const Toast: Story = {
       }}
     >
       Toast
-    </mid-button>
+    </button>
   `,
   play: async ({ canvasElement, userEvent, args }) => {
     const alert = canvasElement.querySelector('mid-alert');
-    const button = canvasElement.querySelector('mid-button');
+    const button = canvasElement.querySelector('button');
 
     await expect(alert).toBeTruthy();
     await expect(button).toBeTruthy();
@@ -240,12 +238,16 @@ export const ToastFactory: Story = {
     },
   },
   render: ({ toast }) => html`
-    <mid-button @click=${() => toast!('Her er viktig melding #' + ++count)}>
+    <button
+      class="ds-button toast-factory-button"
+      type="button"
+      @click=${() => toast!('Her er viktig melding #' + ++count)}
+    >
       Toast
-    </mid-button>
+    </button>
   `,
   play: async ({ canvasElement, userEvent, args }) => {
-    const button = canvasElement.querySelector('mid-button');
+    const button = canvasElement.querySelector('button');
     await expect(button).toBeTruthy();
 
     let toastStack = document.querySelector('.mid-toast-stack');

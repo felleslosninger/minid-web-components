@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import '../components/textfield.component';
-import '../components/button.component';
 import { MinidTextfield } from '../components/textfield.component';
 import { html, nothing, Part } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';

@@ -24,12 +24,8 @@ export interface ComponentTranslations {
    * typed into the number field switched the country. Same placeholders.
    */
   countryCodeChanged: string;
-  close: string;
-  loading: string;
   /** Close button on a closable `mid-alert` / toast */
   dismissAlert: string;
-  /** The `?` toggle button of `mid-helptext` */
-  helpText: string;
 }
 
 const builtins: Record<string, ComponentTranslations> = {
@@ -44,10 +40,7 @@ const builtins: Record<string, ComponentTranslations> = {
     countryCodeSelected:
       'Landskode {code} ({country}) er valgt i feltet foran.',
     countryCodeChanged: 'Landskode endret til {code} ({country}).',
-    close: 'Lukk',
-    loading: 'Laster',
     dismissAlert: 'Lukk varsel',
-    helpText: 'Hjelpetekst',
   },
   nn: {
     clear: 'Tøm',
@@ -60,10 +53,7 @@ const builtins: Record<string, ComponentTranslations> = {
     countryCodeSelected:
       'Landskode {code} ({country}) er vald i feltet framfor.',
     countryCodeChanged: 'Landskode endra til {code} ({country}).',
-    close: 'Lukk',
-    loading: 'Lastar',
     dismissAlert: 'Lukk varsel',
-    helpText: 'Hjelpetekst',
   },
   se: {
     clear: 'Sihko',
@@ -76,10 +66,7 @@ const builtins: Record<string, ComponentTranslations> = {
     countryCodeSelected:
       'Riikkakoda {code} ({country}) lea válljejuvvon ovddit gieddis.',
     countryCodeChanged: 'Riikkakoda rievdaduvvon: {code} ({country}).',
-    close: 'Gidde',
-    loading: 'Viežžamin',
     dismissAlert: 'Gidde dieđáhusa',
-    helpText: 'Veahkketeaksta',
   },
   en: {
     clear: 'Clear',
@@ -92,10 +79,7 @@ const builtins: Record<string, ComponentTranslations> = {
     countryCodeSelected:
       'Country code {code} ({country}) is selected in the previous field.',
     countryCodeChanged: 'Country code changed to {code} ({country}).',
-    close: 'Close',
-    loading: 'Loading',
     dismissAlert: 'Dismiss alert',
-    helpText: 'Help text',
   },
 };
 

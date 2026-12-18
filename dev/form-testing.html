@@ -35,13 +35,14 @@
 
   <mid-code-input id="otc-input" name="otc" required></mid-code-input>
 
-  <mid-checkbox name="topping" value="cheese">
-    <span slot="description">Want cheese with that?</span>
-  </mid-checkbox>
+  <ds-field class="ds-field">
+    <input class="ds-input" type="checkbox" name="topping" value="cheese" />
+    <label class="ds-label" data-weight="regular">Want cheese with that?</label>
+  </ds-field>
 
   <mid-textfield label="Tekst input" type="text" name="text-input"></mid-textfield>
 
-  <mid-button class="pt-5" id="my-swanky-submit-button" type="submit" name="action" value="login">Submit</mid-button>
+  <button class="ds-button mt-5" id="my-swanky-submit-button" type="submit" name="action" value="login">Submit</button>
 </form>
 
 </body>

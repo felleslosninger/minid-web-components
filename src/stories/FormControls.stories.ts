@@ -1,9 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
 import '../components/textfield.component.js';
-import '../components/button.component.js';
 import '../components/code-input.component.js';
-import '../components/checkbox.component.js';
 import '../components/phone-input.component';
 
 export interface FormControlProps {}
@@ -33,8 +31,10 @@ export const Main: Story = {
         </mid-textfield>
         <div class="flex flex-row-reverse items-end justify-end gap-4">
           <pre id="output-1"></pre>
-          <mid-button type="submit"> Submit </mid-button>
-          <mid-button type="reset" variant="secondary"> Reset </mid-button>
+          <button class="ds-button" type="submit">Submit</button>
+          <button class="ds-button" data-variant="secondary" type="reset">
+            Reset
+          </button>
         </div>
       </form>
 
@@ -91,8 +91,10 @@ export const CodeInput: Story = {
         </mid-code-input>
         <div class="flex flex-row-reverse items-end justify-end gap-4">
           <pre id="output-2"></pre>
-          <mid-button type="submit"> Submit </mid-button>
-          <mid-button type="reset" variant="secondary"> Reset </mid-button>
+          <button class="ds-button" type="submit">Submit</button>
+          <button class="ds-button" data-variant="secondary" type="reset">
+            Reset
+          </button>
         </div>
       </form>
 
@@ -130,45 +132,6 @@ export const CodeInput: Story = {
       </script> `,
 };
 
-export const CheckboxInput: Story = {
-  args: {},
-  render: () =>
-    html`<form id="form-3" class="flex w-100 flex-col gap-4">
-        <mid-checkbox id="checkbox-1" required name="agree" value="yees">
-          Godkjenn vilkår for å fortsette
-        </mid-checkbox>
-        <div class="flex flex-row-reverse items-end justify-end gap-4">
-          <pre id="output-3"></pre>
-          <mid-button type="submit"> Submit </mid-button>
-        </div>
-      </form>
-
-      <script>
-        var checkbox1 = document.getElementById('checkbox-1');
-        var form3 = document.getElementById('form-3');
-        var output3 = document.getElementById('output-3');
-
-        form3.addEventListener('submit', (event) => {
-          event.preventDefault();
-          const formData = new FormData(form3);
-          const data = Object.fromEntries(formData);
-          output3.textContent = JSON.stringify(data);
-        });
-
-        checkbox1.addEventListener('mid-invalid-hide', (event) => {
-          checkbox1.invalid = false;
-        });
-
-        checkbox1.addEventListener('mid-invalid-show', (event) => {
-          const { validity } = event.target;
-          this.output3.textContent = '';
-          if (validity.valueMissing) {
-            checkbox1.invalid = true;
-          }
-        });
-      </script> `,
-};
-
 export const PhoneInput: Story = {
   args: {},
   render: () =>
@@ -185,7 +148,7 @@ export const PhoneInput: Story = {
         </div>
         <div class="mt-4 flex flex-row-reverse items-end justify-end gap-4">
           <pre id="output-4"></pre>
-          <mid-button type="submit"> Submit </mid-button>
+          <button class="ds-button" type="submit">Submit</button>
         </div>
       </form>
 

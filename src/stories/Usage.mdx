@@ -12,36 +12,37 @@ import {
 
 ## Attributes and Properties
 
-Web components can be configured using attributes and properties. To set the `variant` attribute of a button component:
+Web components can be configured using attributes and properties. To set the `label` attribute of a textfield component:
 
 ```html
-<mid-button variant="primary">Click me</mid-button>
+<mid-textfield label="Name"></mid-textfield>
 ```
 
 Or in JavaScript:
 
 ```javascript
-const button = document.querySelector('mid-button');
-button.variant = 'primary';
+const textfield = document.querySelector('mid-textfield');
+textfield.label = 'Name';
 ```
 
 ## Events
 
-Components can emit events. For example, the button component emits a `click` event when clicked:
+Components emit custom events. For example, the `<mid-textfield>` component emits `mid-input` when the user types:
 
 ```javascript
-const button = document.querySelector('mid-button');
-button.addEventListener('click', () => {
-  console.log('Button clicked!');
+const textfield = document.querySelector('mid-textfield');
+textfield.addEventListener('mid-input', () => {
+  console.log('Value:', textfield.value);
 });
 ```
 
-There are also custom events like `mid-select` for the `<mid-menu>` component:
+Form controls also emit `mid-invalid-show` and `mid-invalid-hide`, with the `ValidityState` in the event detail:
 
 ```javascript
-const menu = document.querySelector('mid-menu');
-menu.addEventListener('mid-select', (event) => {
-  console.log('Selected item:', event.detail);
+textfield.addEventListener('mid-invalid-show', (event) => {
+  if (event.detail.validity.valueMissing) {
+    textfield.invalidmessage = 'This field is required';
+  }
 });
 ```
 
@@ -56,15 +57,21 @@ codeInput.focus();
 
 ## Slots
 
-Some components support slots for custom content. For example, the `<mid-dialog>` component can have a heading and a footer slot:
+Some components support slots for custom content. For example, the `<mid-textfield>` component has a `prefix` and a `suffix` slot:
 
 ```html
-<mid-dialog>
-  <span slot="heading">Dialog title</span>
-  <div>Card Content</div>
-  <div slot="footer">
-    <mid-button variant="primary">Save</mid-button>
-    <mid-button variant="secondary">Cancel</mid-button>
-  </div>
-</mid-dialog>
+<mid-textfield label="Amount">
+  <span slot="prefix">NOK</span>
+  <span slot="suffix">per month</span>
+</mid-textfield>
 ```
+
+## Buttons, links, dialogs and the rest
+
+MinID Elements only has components for what [Designsystemet](https://designsystemet.no/en/components) does not cover. For everything else, write Designsystemet's HTML directly. Its styles and web components are loaded together with MinID Elements:
+
+```html
+<button class="ds-button" data-variant="secondary" type="button">Cancel</button>
+```
+
+See the Migration page for what replaced each removed `mid-*` component.

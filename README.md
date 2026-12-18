@@ -50,11 +50,17 @@ The stylesheet link in your HTML must have the `data-mid-tailwind` attribute so 
 Import the desired components into your project:
 
 ```ts
-import '@felleslosninger/minid-elements/button';
+import '@felleslosninger/minid-elements/textfield';
 ```
 
 ```html
-<mid-button variant="primary">Click me</mid-button>
+<mid-textfield label="Name"></mid-textfield>
+```
+
+MinID Elements only has components for what [Designsystemet](https://designsystemet.no/en/components) does not cover: `mid-alert`, `mid-code-input`, `mid-countdown`, `mid-icon`, `mid-language-selector`, `mid-phone-input`, `mid-qr-code`, `mid-step-indicator` and `mid-textfield`. For buttons, links, headings, checkboxes, dialogs, tooltips and the rest, write Designsystemet's HTML directly. Its styles and web components are loaded together with MinID Elements:
+
+```html
+<button class="ds-button" data-variant="secondary" type="button">Cancel</button>
 ```
 
 ### Translations
@@ -97,12 +103,12 @@ Alternatively, you can use MinId Elements directly from our CDN. Here's an examp
     ></script>
   </head>
   <body>
-    <mid-button>Click me</mid-button>
+    <mid-alert open>Hello from MinID Elements</mid-alert>
   </body>
 </html>
 ```
 
-This example demonstrates how to include the mid-button component. You can replace this with any other component from the MinId Elements library.
+This example demonstrates how to include the mid-alert component. You can replace this with any other component from the MinId Elements library.
 
 ## Documentation
 

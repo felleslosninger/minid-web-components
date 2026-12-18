@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
 import '../components/code-input-old.component';
-import '../components/button.component';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 type CodeInputProps = Partial<{
